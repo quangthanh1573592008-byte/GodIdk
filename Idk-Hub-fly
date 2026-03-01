@@ -1,0 +1,28 @@
+-- IDK HUB: Simple Fly Script
+local player = game.Players.LocalPlayer
+local mouse = player:GetMouse()
+local char = player.Character
+local root = char:WaitForChild("HumanoidRootPart")
+
+local flying = false
+local speed = 50
+
+mouse.KeyDown:Connect(function(key)
+    if key == "f" then -- Nhấn phím 'F' để bật/tắt bay
+        flying = not flying
+        if flying then
+            local bv = Instance.new("BodyVelocity", root)
+            bv.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+            bv.Velocity = Vector3.new(0, 0, 0)
+            bv.Name = "FlightVelocity"
+            
+            task.spawn(function()
+                while flying do
+                    bv.Velocity = game.Workspace.CurrentCamera.CFrame.LookVector * speed
+                    task.wait()
+                end
+                bv:Destroy()
+            end)
+        end
+    end
+end)
